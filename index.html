@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erick Yovani | Portfolio</title>
+    
+    <!-- Fuentes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES DE TEMA (CLARO Y OSCURO) --- */
+        :root {
+            --bg-color: #f8fafc;
+            --container-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #3b82f6;
+            --card-border: rgba(255, 255, 255, 0.5);
+            --shadow: 0 20px 40px rgba(0,0,0,0.05);
+            --terminal-bg: #1e293b;
+            --terminal-text: #10b981;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --container-bg: rgba(30, 41, 59, 0.85);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #60a5fa;
+            --card-border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 20px 40px rgba(0,0,0,0.4);
+            --terminal-bg: #000000;
+            --terminal-text: #34d399;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        body {
+            background: var(--bg-color);
+            background-image: radial-gradient(var(--accent) 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        /* --- CONTENEDOR GLASSMORPHISM --- */
+        .glass-container {
+            background: var(--container-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- BOTÓN DE TEMA --- */
+        .theme-toggle {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .theme-toggle:hover { transform: rotate(30deg); }
+
+        /* --- CABECERA --- */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* --- TERMINAL SIMULADA --- */
+        .terminal {
+            background: var(--terminal-bg);
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            color: var(--terminal-text);
+            margin-bottom: 40px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            font-size: 0.95rem;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .circle { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        /* --- GRID DE CUALIDADES --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--container-bg);
+            border: 1px solid var(--card-border);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .card h3 { margin: 0 0 10px 0; font-size: 1.2rem; }
+        .card p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+
+        /* --- SKILLS --- */
+        .skills-section h2 { border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 5px; }
+        .skill-bar { margin-bottom: 15px; }
+        .skill-name { font-weight: 600; margin-bottom: 5px; display: flex; justify-content: space-between; }
+        .progress-bg { background: #e2e8f0; border-radius: 10px; height: 10px; overflow: hidden; }
+        [data-theme="dark"] .progress-bg { background: #334155; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0; transition: width 1.5s ease-out; }
+
+        /* --- GIFS --- */
+        .gif-container { text-align: center; margin-top: 30px; }
+        .gif-container img { border-radius: 20px; width: 100%; max-width: 400px; box-shadow: var(--shadow); }
+
+    </style>
+</head>
+<body>
+
+    <div class="glass-container">
+        
+        <!-- Botón Dark/Light Mode -->
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <header>
+            <h1>Erick Yovani</h1>
+            <div class="badge">INGENIERÍA EN SISTEMAS </div>
+        </header>
+
+        <!-- Consola Estilo Hacker -->
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="circle red"></div>
+                <div class="circle yellow"></div>
+                <div class="circle green"></div>
+            </div>
+            <div id="term-text"></div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <i class="fa-solid fa-microchip"></i>
+                <h3>Hardware & Lógica</h3>
+                <p>Pasión por entender el corazón de las máquinas.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-code"></i>
+                <h3>Desarrollo</h3>
+                <p>Transformando café en líneas de código funcionales.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-bug-slash"></i>
+                <h3>Debugging</h3>
+                <p>Cazador experto de errores y excepciones.</p>
+            </div>
+        </div>
+
+        <!-- Sección de Habilidades Dinámicas -->
+        <div class="skills-section">
+            <h2>Mi Stack Tecnológico</h2>
+            
+            <div class="skill-bar">
+                <div class="skill-name"><span>Lógica de Programación</span><span>95%</span></div>
+                <div class="progress-bg"><div class="progress-fill" data-width="95%"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-name"><span>Bases de Datos</span><span>80%</span></div>
+                <div class="progress-bg"><div class="progress-fill" data-width="80%"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-name"><span>Innovación & Aprendizaje</span><span>100%</span></div>
+                <div class="progress-bg"><div class="progress-fill" data-width="100%"></div></div>
+            </div>
+        </div>
+
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/hrRJ41Ry2iqPUe0aUa/giphy.gif" alt="Coding Setup">
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. LÓGICA DEL MODO OSCURO / CLARO ---
+        const themeBtn = document.getElementById('themeBtn');
+        const htmlElement = document.documentElement;
+
+        function toggleTheme() {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            } else {
+                htmlElement.setAttribute('data-theme', 'light');
+                themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            }
+        }
+
+        // --- 2. LÓGICA DE LA TERMINAL ---
+        const termLines = [
+            "C:\\Users\\Erick> init_system.exe",
+            "[OK] Cargando módulos de Sistemas...",
+            "[OK] Semestre actual: 6 verificado inge en proceso......",
+            "[OK] Pasión por la tecnología: Al 100% soy medio wey.",
+            "C:\\Users\\Erick> echo '¡Listo para crear el futuro!'",
+            "> ¡Listo para crear el futuro Babys ! "
+        ];
+        
+        let lineIndex = 0;
+        let charIndex = 0;
+        const termElement = document.getElementById('term-text');
+
+        function typeTerminal() {
+            if (lineIndex < termLines.length) {
+                if (charIndex === 0) termElement.innerHTML += "<br>";
+                
+                if (charIndex < termLines[lineIndex].length) {
+                    termElement.innerHTML += termLines[lineIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeTerminal, 30);
+                } else {
+                    charIndex = 0;
+                    lineIndex++;
+                    setTimeout(typeTerminal, 400);
+                }
+            }
+        }
+
+        // --- 3. ANIMACIÓN DE BARRAS DE PROGRESO ---
+        function animateSkills() {
+            const bars = document.querySelectorAll('.progress-fill');
+            bars.forEach(bar => {
+                bar.style.width = bar.getAttribute('data-width');
+            });
+        }
+
+        // Iniciar todo al cargar
+        window.onload = () => {
+            setTimeout(typeTerminal, 500);
+            setTimeout(animateSkills, 800);
+        };
+    </script>
+</body>
+</html>
